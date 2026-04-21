@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Study Help Chat</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #e6f0ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .box {
+      width: 400px;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+    }
+
+    h3 {
+      text-align: center;
+    }
+
+    #chatBox {
+      height: 350px;
+      overflow-y: auto;
+      border: 1px solid #ccc;
+      padding: 10px;
+      background: #f9fbff;
+      margin-bottom: 10px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+    }
+
+    button {
+      background: #0077cc;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <h3>📘 Study Help Chat</h3>
+
+  <input id="name" placeholder="Your Name (Person1 / Person2)">
+  <input id="msg" placeholder="Type message">
+  <button onclick="sendMsg()">Send</button>
+
+  <div id="chatBox"></div>
+
+</div>
+
+<!-- Firebase Scripts -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+
+  // 🔥 YOUR FIREBASE CONFIG (PASTE YOUR DATA HERE)
+  const firebaseConfig = {
+    apiKey: "AIzaSyBSmQz6wIX8mFrR7bY-aXA5y9CfHf1jvo4",
+    authDomain: "study-chat-43802.firebaseapp.com",
+    databaseURL: "https://study-chat-43802-default-rtdb.firebaseio.com",
+    projectId: "study-chat-43802",
+    storageBucket: "study-chat-43802.firebasestorage.app",
+    messagingSenderId: "1081483864889",
+    appId: "1:1081483864889:web:63617a4856a5c16ac816e8"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  // SEND MESSAGE
+  function sendMsg() {
+    let name = document.getElementById("name").value;
+    let msg = document.getElementById("msg").value;
+
+    if (msg.trim() === "") return;
+
+    db.ref("chat").push({
+      name: name,
+      text: msg
+    });
+
+    document.getElementById("msg").value = "";
+  }
+
+  // RECEIVE MESSAGE
+  db.ref("chat").on("child_added", snap => {
+    let data = snap.val();
+
+    let div = document.createElement("div");
+    div.innerHTML = "<b>" + data.name + ":</b> " + data.text;
+
+    document.getElementById("chatBox").appendChild(div);
+
+    document.getElementById("chatBox").scrollTop = 999999;
+  });
+
+</script>
+
+</body>
+</html>
